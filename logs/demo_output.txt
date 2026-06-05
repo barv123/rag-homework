@@ -1,0 +1,64 @@
+$ uv run python scripts/build_index.py
+Documents: 1600
+Chunks: 1910
+Features: 87252
+Index saved to: data/index
+
+$ uv run python scripts/check_retrieval.py
+
+QUESTION: What is the difference between json.dump and json.dumps?
+- score=0.509 doc_id=curated-0002 title=json.dump
+- score=0.496 doc_id=curated-0001 title=json.dumps
+- score=0.367 doc_id=stdlib-01103 title=json
+
+QUESTION: How can I check whether a path exists with pathlib?
+- score=0.544 doc_id=curated-0005 title=pathlib.Path.exists
+- score=0.245 doc_id=curated-0006 title=pathlib.Path.read_text
+- score=0.238 doc_id=curated-0007 title=pathlib.Path.write_text
+
+QUESTION: What does collections.Counter do?
+- score=0.509 doc_id=curated-0008 title=collections.Counter
+- score=0.296 doc_id=stdlib-00376 title=collections.update
+- score=0.289 doc_id=stdlib-00374 title=collections.most_common
+
+$ uv run python scripts/check_generator.py
+================================================================================
+QUESTION: What is the difference between json.dump and json.dumps?
+REFUSED: False
+BEST SCORE: 0.509
+По найденным материалам стандартной библиотеки Python:
+
+**json.dump** — json.dump serializes a Python object as JSON and writes it to a file-like object. Unlike json.dumps, it returns no JSON string for later use.
+
+**json.dumps** — json.dumps serializes a Python object and returns the JSON document as a str. Unlike json.dump, it does not write to an already opened file-like object.
+  source: curated-0002 score=0.509
+  source: curated-0001 score=0.496
+  source: stdlib-01103 score=0.367
+================================================================================
+QUESTION: How can I check whether a path exists with pathlib?
+REFUSED: False
+BEST SCORE: 0.544
+По найденным материалам стандартной библиотеки Python:
+
+**pathlib.Path.exists** — Path.exists returns True when the path points to an existing file or directory. It returns False when the target does not exist or is a broken symbolic link.
+  source: curated-0005 score=0.544
+  source: curated-0006 score=0.245
+  source: curated-0007 score=0.238
+================================================================================
+QUESTION: What does collections.Counter do?
+REFUSED: False
+BEST SCORE: 0.509
+По найденным материалам стандартной библиотеки Python:
+
+**collections.Counter** — collections.Counter is a dict subclass for counting hashable objects. Elements are stored as dictionary keys and their counts are stored as dictionary values.
+  source: curated-0008 score=0.509
+  source: stdlib-00376 score=0.296
+  source: stdlib-00374 score=0.289
+================================================================================
+QUESTION: Как приготовить борщ?
+REFUSED: True
+BEST SCORE: 0.0
+В базе знаний нет достаточно релевантной информации для ответа. Попробуйте задать вопрос о стандартной библиотеке Python или уточнить название модуля.
+  source: stdlib-01570 score=0.000
+  source: stdlib-01569 score=0.000
+  source: stdlib-01568 score=0.000

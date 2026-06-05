@@ -1,0 +1,11 @@
+$ uv run pytest tests/ -v
+
+collected 22 items
+
+tests/test_chunking.py .....                                             [ 22%]
+tests/test_dataset.py .....                                              [ 45%]
+tests/test_generator.py ....                                             [ 63%]
+tests/test_ingestion.py ...                                              [ 77%]
+tests/test_retrieval.py .....                                            [100%]
+
+22 passed
